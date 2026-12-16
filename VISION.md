@@ -34,7 +34,7 @@ The project is split across three repositories that examine the same universe of
 through two opposite lenses and one shared bridge:
 
 - **[`Blind`](https://github.com/bVidDa/Blind)** (*Blind-TIPL*) enumerates counter machines (`PID 1, 2, 3, …`) over $\mathbb{N}^W$ — programs built from guarded register transfers and nested loops, in the spirit of John Conway's [FRACTRAN](https://iremi.univ-reunion.fr/wp-content/uploads/2016/10/Fractran_by_Conway3.pdf).
-- **[`Limb`](https://github.com/bVidDa/Limb)** (*Limb-TILC*) enumerates pure-$\beta$ untyped $\lambda$-terms (`LID 0, 1, 2, …`) and Binary Lambda Calculus programs. Here computation has no numbers at all — only functions applied to functions, where a single substitution can erase a term, duplicate it, or send it into a new context.
+- **[`Limb`](https://github.com/bVidDa/Limb)** (*Limb-TILC*) enumerates pure-$\beta$ untyped $\lambda$-terms (`LID 0, 1, 2, …`) and Binary Lambda Calculus programs. Here computation has no numbers at all — only functions applied to functions.
 - **[`Plim`](https://github.com/bVidDa/Plim)** (*Pimp-PLIM*) unites both paradigms under a single functional language (`.xd`) and dual compiler, so the same program can compile both to a counter machine and to a pure-$\beta$ $\lambda$-term.
 
 When a phenomenon is obvious in arithmetic and nearly invisible in a $\lambda$-term — or the reverse — we get to measure how much of our understanding belongs to the mathematics and how much belongs to the notation. Every engine exposes a machine-readable interface (MCP and zero-float NDJSON RPC) and anchors its claims in **Lean 4**: nobody, human or AI, gets credit for sounding persuasive. Either the kernel checks the proof, or the program stays open.
@@ -65,7 +65,8 @@ Count the prime factors of `2` and `3`. Give each factor of `2` weight `3`, and 
 - Multiplying by `9/2` spends one `2` (`-3`) and adds two `3`s (`+2`): total weight drops by `1`.
 - Multiplying by `1/3` spends one `3` (`-1`): total weight drops by `1`.
 
-At `8`, the weight is `9`; at `729`, it is `6`. The program stops at the exact step the weight hits zero. We have found a clock that predicts the exact runtime for **every** starting integer.
+At `8`, the weight is `9`; at `729`, it is `6`. The program stops at the exact step the weight hits zero.\
+We have found a clock that predicts the exact runtime for **every** starting integer.
 
 Now change `9/2` to `27/2`. The clock stalls, because trading one `2` for three `3`s leaves the old weight unchanged. Give each `2` weight `4` and the clock ticks again. In fact, for every program `[3^k / 2, 1/3]`, weight `k + 1` works. We set out to understand ten numbers on a screen and ended up settling infinitely many programs on infinitely many inputs.
 
@@ -93,7 +94,7 @@ In both lines, the first step makes a copy. In the second, it also recreates the
 
 We do not have to imagine how this plays out — we have already watched it happen at scale:
 
-- In **`Blind`**, formal `PhaseAtlas` proofs in Lean 4 settled all `771 / 771` irreducible 2-operation programs, proving that universal computation cannot appear below three operations, and isolating the counter machines where modular orbits and backward basins replace simple clocks.
+- In **`Blind`**, formal `PhaseAtlas` proofs in Lean 4 settled all `771 / 771` irreducible 2-operation programs, proving that universal computation cannot appear below three operations.
 - In **`Limb`**, exact enumeration and Lean 4 certificates closed all `978,614,437` Binary Lambda Calculus programs up to `42` bits with zero open cases, closed the first `100,000,000` `LID`s completely, and reduced the first billion to **`197` unresolved programs** — small, concrete terms where every general prover we have built so far still stops short.
 - And when we tried to push our Lean-certified upper bound on Chaitin's $\Omega_\lambda$ past its 12th binary digit, exact sampling (`80,000` programs) revealed a hard phase transition: no static marking grammar can cross that threshold without modeling duplicating developments.
 
@@ -106,7 +107,8 @@ Documenting that wall in `DEAD_ENDS.md` turned out to be as valuable as closing 
 An infinite supply of programs forces every explorer — human or machine — to choose where to spend finite time.\
 That is the exact faculty we do not yet know how to benchmark well.
 
-Here is the experiment these repositories make possible. Give successive generations of AI systems the same starting snapshot of `Blind`, `Limb`, and `Plim`, and the same fixed compute budget. Let them explore, write provers, formalize theorems in Lean 4, and record their dead ends. Then hand their proofs, tools, conjectures, and open problems to independent researchers — human or AI — facing programs the earlier systems never saw.
+Here is the experiment these repositories make possible. Give successive generations of AI systems the same starting snapshot of `Blind`, `Limb`, and `Plim`, and the same fixed compute budget. Let them explore, write provers, formalize theorems in Lean 4, and record their dead ends. Then hand their proofs, tools, conjectures, and open problems to independent researchers\
+— human or AI — facing programs the earlier systems never saw.
 
 - Which unresolved families can those later researchers now close?
 - Did a counterexample spare someone weeks of chasing a false theorem?
@@ -124,6 +126,8 @@ Even after the last Millennium Prize Problem is solved, mathematics will not run
 its solutions always breed harder ones. What I hope is that, by the following morning,\
 human beings will have real company in the work of choosing what matters.
 
-Somewhere in an endless enumeration — perhaps at `LID 181,875,897`, perhaps ten billion programs further down — an AI pauses over a tiny term and says: *I think you should look at this one.*
+Somewhere in an endless enumeration\
+— perhaps at `LID 181,875,897`, perhaps ten billion programs further down —\
+an AI pauses over a tiny term and says: *I think you should look at this one.*
 
 And when we ask why, the answer changes what we look for next.
